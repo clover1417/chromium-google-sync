@@ -8,9 +8,9 @@
 
 If you ever have a jetson, a raspberry pi or anything else that runs linux on arm64, you must have realised at some point that there was no chrome for it. google makes chrome for practically everything with a screen(I assume fridges are next), and what your board got was chromium, which looks the same, opens the same, but sadly it has no button for your google account.
 
-And as soon as you say that out loud, some firefox user walks in (I don't know how they know), leans on the door frame and asks why you don't just use firefox, because that one does have a button.
+And as soon as you say that out loud, some stinky firefox user walks in (I don't know how they know), they whisper on your ears and ask why you don't just use firefox instead? because that one does have a button.
 
-Well, because I have a castle in chrome. All my stuff is in there, and at this point I've lost track of what's in which room, so no, I'm not moving out just because the neighbour has a nicer gate.
+Well, cuz I have a castle in chrome, yeah a real one. All my stuff is in there, and at this point I've lost track of what's in which room, so no thanks, I'm not moving out just because the neighbour has a nicer gate.
 
 So back in June 2026 I sat down and wrote a script that gives chromium its button back, and this page is where it lives.
 
@@ -69,11 +69,11 @@ sudo dnf install https://dl.google.com/linux/direct/google-chrome-stable_current
 
 Both of them add google's repository, so after that chrome updates together with the rest of your system. It doesn't have to be a very new system either, [anything from](https://support.google.com/chrome/a/answer/7100626) ubuntu 18.04, debian 10, fedora 39 or opensuse 15.5 is fine as long as it's 64-bit.
 
-I should say that I haven't tried it on a jetson myself. What I did was check that ubuntu 22.04, which is what jetpack 6 runs, has everything the package asks for, and it does. So it should work, but if it doesn't, please [tell me](https://github.com/clover1417/chromium-google-sync/issues).
+I should say that I haven't tried it on a jetson myself since then because I've sold my jetson. ram got so stupidly expensive this year that my board was worth more every time I looked at it, and I looked at it a lot, and at some point I just couldn't hold it anymore. What I did was check that ubuntu 22.04, which is what jetpack 6 runs, has everything the package asks for, and it does. So it should work, but if it doesn't, please [tell me](https://github.com/clover1417/chromium-google-sync/issues).
 
 ## If you're staying on chromium
 
-Maybe your system is 32-bit and chrome doesn't support it, or you just want the open source one. If you have a raspberry pi and watch a lot of videos, chromium was also [the better one](https://forums.raspberrypi.com/viewtopic.php?t=399940) in August, at least that's what one of the people who build it says. Or you've simply decided you're staying, in which case I'm not going to argue, since I'm the one with the castle.
+Maybe your system is 32-bit and chrome doesn't support it, or if you are a masochist, OR you just want the open source one. If you have a raspberry pi and watch a lot of videos, chromium was also [the better one](https://forums.raspberrypi.com/viewtopic.php?t=399940) in August, at least that's what one of the people who build it says. Or you've simply decided you're staying, in which case I'm not going to argue, since I'm the one with the castle.
 
 One thing before you start. Use the same google account for all of this, the one you want to sync.
 
@@ -163,7 +163,7 @@ This takes out everything the script added. Your bookmarks and your profile stay
 ## What I've tested
 
 - **June 2026:** everything on this page, all the way to synced bookmarks, on a jetson with ubuntu 22.04 and chromium 149 from snap. That was the old script.
-- **December 2026:** the new script, on my laptop with made-up keys. The button comes back in chromium 162, and with the launcher from debian's chromium 156 package. I haven't run it on a board yet, or gone through the whole sign-in again.
+- **December 2026:** the new script, on my laptop with made-up keys. The button comes back in chromium 162, and with the launcher from debian's chromium 156 package. I haven't run it on a board, because I don't have one anymore, or gone through the whole sign-in again.
 
 All of this only works because google lets developers do it, and they could change their mind any day. In that case there'll be a second gravestone up there.
 
