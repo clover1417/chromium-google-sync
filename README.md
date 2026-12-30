@@ -8,7 +8,7 @@
 
 If you ever have a jetson, a raspberry pi or anything else that runs linux on arm64, you must have realised at some point that there was no chrome for it. google makes chrome for practically everything with a screen(I assume fridges are next), and what your board got was chromium, which looks the same, opens the same, but sadly it has no button for your google account.
 
-And as soon as you say that out loud, some stinky firefox user walks in (I don't know how they know), they whisper on your ears and ask why you don't just use firefox instead? because that one does have a button.
+And as soon as you say that out loud, some stinky firefox user walks in (I don't know how they know), they whisper in your ear and ask why you don't just use firefox instead? because that one does have a button.
 
 Well, cuz I have a castle in chrome, yeah a real one. All my stuff is in there, and at this point I've lost track of what's in which room, so no thanks, I'm not moving out just because the neighbour has a nicer gate.
 
