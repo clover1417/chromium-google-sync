@@ -74,9 +74,9 @@ find_browser() {
         if [[ -d $data/flatpak/app/org.chromium.Chromium ||
               -d /var/lib/flatpak/app/org.chromium.Chromium ]] ||
             { type -P flatpak >/dev/null && flatpak info org.chromium.Chromium &>/dev/null; }; then
-            die "Your chromium comes from flatpak, and this script doesn't know how to give it the keys."
+            die "Your Chromium comes from Flatpak, and this script doesn't know how to give it the keys."
         fi
-        die "I can't find chromium here. Install it first, then run this again."
+        die "I can't find Chromium here. Install it first, then run this again."
     fi
 }
 
@@ -214,18 +214,18 @@ get_values() {
         else
             { exec 3</dev/tty; } 2>/dev/null || die "There's no terminal to ask you in. Pass the three values as environment variables, like the README shows."
         fi
-        printf '\n%schromium with google sync%s\n\n' "$accent" "$reset"
+        printf '\n%sChromium with Google sync%s\n\n' "$accent" "$reset"
         printf '%s\n' \
-            "Before you start: google chrome syncs by itself, and since 21 July 2026 it runs on arm64 linux too." \
-            "If you only wanted your bookmarks back, install chrome and close this window:" \
+            "Before you start: Google Chrome syncs by itself, and since 21 July 2026 it runs on ARM64 Linux too." \
+            "If you only wanted your bookmarks back, install Chrome and close this window:" \
             "https://www.google.com/chrome/"
-        printf '\n%sKeep going with chromium? [y/N]%s ' "$accent" "$reset"
+        printf '\n%sKeep going with Chromium? [y/N]%s ' "$accent" "$reset"
         IFS= read -r -u 3 answer || exit 1
         if [[ $answer != [yY] && $answer != [yY][eE][sS] ]]; then
             printf '%s\n' "Good choice. Nothing was changed."
             exit 0
         fi
-        printf '\n%s\n\n' "Fair enough. You need three values from google. The README shows where to find them."
+        printf '\n%s\n\n' "Fair enough. You need three values from Google. The README shows where to find them."
         if [[ ${defaults[0]}${defaults[1]}${defaults[2]} ]]; then
             printf '%s\n' "Found the keys from the old version of this script. Press Enter to keep a value, or paste a new one."
         fi
@@ -283,7 +283,7 @@ SH
 # Keep the system hook until the last account using it runs remove.
 update_debian() {
     local action=$1 user registered=
-    local failure="Without that file debian's chromium keeps using its own keys, so nothing was saved."
+    local failure="Without that file Debian's Chromium keeps using its own keys, so nothing was saved."
     local -a users=()
     require_available "$dropin"
     if [[ -f $dropin ]]; then
@@ -298,7 +298,7 @@ update_debian() {
     if [[ $action == setup ]]; then
         if [[ $registered ]]; then return; fi
         users+=("# UID $UID")
-        printf '%s\n' "debian's chromium overwrites these keys every time it starts. One small file in /etc/chromium.d fixes that, and putting it there needs your password."
+        printf '%s\n' "Debian's Chromium overwrites these keys every time it starts. One small file in /etc/chromium.d fixes that, and putting it there needs your password."
     else
         # Hooks installed before user tracking have no UID lines.
         if [[ ! $registered && ${#users[@]} -gt 0 ]]; then return; fi
@@ -342,7 +342,7 @@ install_launcher() {
 
 install_desktop() {
     local dest=$apps/${desktop##*/} line path
-    # Desktop entries unescape twice. snap's env prefix belongs before the executable.
+    # Desktop entries unescape twice. Snap's env prefix belongs before the executable.
     path=${wrapper//\\/\\\\\\\\}
     path=${path//\"/\\\\\"}
     path=${path//\$/\\\\\$}
@@ -382,8 +382,8 @@ EOF
     mv -fT -- "$staged" "$keys"
     staged=
     clean_old
-    printf '\n%sSaved. Only chromium gets to see these.%s\n' "$success" "$reset"
-    printf '%s\n\n' "Close every chromium window, open it again, and look for Sign in to Chromium in Settings."
+    printf '\n%sSaved. Only Chromium gets to see these.%s\n' "$success" "$reset"
+    printf '%s\n\n' "Close every Chromium window, open it again, and look for Sign in to Chromium in Settings."
     printf '%s\n\n' "Then run this to make sure: bash setup-chromium-sync.sh check"
 }
 
@@ -402,8 +402,8 @@ read_environment() {
     done 2>/dev/null < "$1/environ"
 }
 
-# chromium's setproctitle can zero the original environment. Its zygotes
-# identify the crashpad handler that inherited it before that happened.
+# Chromium's setproctitle can zero the original environment. Its zygotes
+# identify the Crashpad handler that inherited it before that happened.
 read_crashpad() {
     local child handler
     local -a args
@@ -464,15 +464,15 @@ check() {
               ${encoded[2]} == "${saved[2]}" ]]; then
             if [[ ! $version ]]; then version=$("$browser" --version 2>/dev/null); fi
             [[ $version =~ [0-9]+(\.[0-9]+)+ ]] || exit 1
-            printf '%schromium %s is running with your keys.%s\n' "$success" "${BASH_REMATCH[0]}" "$reset"
+            printf '%sChromium %s is running with your keys.%s\n' "$success" "${BASH_REMATCH[0]}" "$reset"
             return
         fi
     done
     case $status in
-        absent) die "Open chromium first, then run this again." ;;
-        empty) die "chromium is running without any keys. Close every window and open it again." ;;
-        mismatch) die "chromium is running, but with somebody else's keys." ;;
-        unknown) die "chromium is running, but it won't show me its keys. If you can see Sign in to Chromium in Settings, it has them." ;;
+        absent) die "Open Chromium first, then run this again." ;;
+        empty) die "Chromium is running without any keys. Close every window and open it again." ;;
+        mismatch) die "Chromium is running, but with somebody else's keys." ;;
+        unknown) die "Chromium is running, but it won't show me its keys. If you can see Sign in to Chromium in Settings, it has them." ;;
     esac
 }
 

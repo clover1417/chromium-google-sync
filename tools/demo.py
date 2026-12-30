@@ -1,4 +1,4 @@
-"""Record the real Settings page and setup session with kwin, kitty and pillow."""
+"""Record the real Settings page and setup session with KWin, Kitty and Pillow."""
 
 import argparse
 import base64
@@ -81,14 +81,14 @@ def terminal(home, env):
     def screen():
         result = remote("get-text").decode().rstrip()
         if SECRET in result or str(home) in result or str(Path.home()) in result:
-            raise RuntimeError("Unexpected private text in kitty")
+            raise RuntimeError("Unexpected private text in Kitty")
         return result
 
     def send(text):
         remote("send-text", "--stdin", data=text.encode())
 
     def capture(expected):
-        wait_for(lambda: screen().endswith(expected.rstrip()), f"Expected {expected!r} in kitty")
+        wait_for(lambda: screen().endswith(expected.rstrip()), f"Expected {expected!r} in Kitty")
         time.sleep(0.06)
         return Image.open(io.BytesIO(remote("screenshot"))).convert("RGB")
 
@@ -101,7 +101,7 @@ def terminal(home, env):
         stack.enter_context(running(server, env))
         wait_for((home / env["WAYLAND_DISPLAY"]).exists, "Virtual display did not start")
         stack.enter_context(running(command, env))
-        wait_for((home / "kitty.sock").exists, "kitty did not start")
+        wait_for((home / "kitty.sock").exists, "Kitty did not start")
         yield send, capture
 
 
@@ -129,7 +129,7 @@ class DevTools:
                     raise TimeoutError(method)
                 chunk = os.read(self.process.stdout.fileno(), 65536)
                 if not chunk:
-                    raise RuntimeError(f"chromium exited during {method}")
+                    raise RuntimeError(f"Chromium exited during {method}")
                 self.buffer.extend(chunk)
             end = self.buffer.index(0)
             reply = json.loads(self.buffer[:end])
@@ -143,7 +143,7 @@ class DevTools:
 @contextmanager
 def settings(home, env, size, installed):
     executable = home / (".local/bin/chromium" if installed else "bin/chromium")
-    # chromium reads commands on fd 3 and writes replies on fd 4.
+    # Chromium reads commands on fd 3 and writes replies on fd 4.
     command = [
         "bash", "-c", 'exec "$@" 3<&0 4>&1 </dev/null >/dev/null', "--",
         executable, "--headless", "--remote-debugging-pipe", "--no-first-run",
@@ -168,7 +168,7 @@ def settings(home, env, size, installed):
                 return False
             return (SIGN_IN in names) if installed else ("Your Chromium" in names and SIGN_IN not in names)
 
-        wait_for(ready, "Unexpected chromium Settings page")
+        wait_for(ready, "Unexpected Chromium Settings page")
         time.sleep(0.6)
         if not ready():
             raise RuntimeError("Sign-in state changed while the page was loading")

@@ -75,11 +75,11 @@ header='# Chromium <-> Google account sync credentials (auto-generated; keep pri
 mkdir -p "${old%/*}" "$HOME/.config/chromium/Default"
 touch "$HOME/.config/chromium/Default/Bookmarks"
 reject bash "$script"
-[[ $(<"$root/output") == "I can't find chromium here. Install it first, then run this again." && ! -e $keys ]]
+[[ $(<"$root/output") == "I can't find Chromium here. Install it first, then run this again." && ! -e $keys ]]
 mkdir -p "$XDG_DATA_HOME/flatpak/app/org.chromium.Chromium"
 reject bash "$script"
-[[ $(<"$root/output") == "Your chromium comes from flatpak, and this script doesn't know how to give it the keys." && ! -e $keys ]]
-pass 'No chromium and flatpak only both stop before prompting'
+[[ $(<"$root/output") == "Your Chromium comes from Flatpak, and this script doesn't know how to give it the keys." && ! -e $keys ]]
+pass 'No Chromium and Flatpak only both stop before prompting'
 
 cat > "$root/bin/chromium" <<'SH'
 #!/bin/bash
@@ -119,7 +119,7 @@ pass 'Unknown command, missing terminal and missing keys give the expected instr
 
 printf '\n' > "$root/tty"
 bash "$script" </dev/null > "$root/output"
-[[ ! -e $keys && $(<"$root/output") == *'Keep going with chromium? [y/N]'* ]]
+[[ ! -e $keys && $(<"$root/output") == *'Keep going with Chromium? [y/N]'* ]]
 [[ $(<"$root/output") == *"Good choice. Nothing was changed." ]]
 pass 'The default answer declines setup'
 
@@ -139,7 +139,7 @@ output=$TEST_ROOT/output
 ask() {
     printf '%s' "$1" > "$tty"
     bash "$script" </dev/null > "$output"
-    [[ $(<"$output") == *'Before you start:'*'Keep going with chromium? [y/N]'* ]]
+    [[ $(<"$output") == *'Before you start:'*'Keep going with Chromium? [y/N]'* ]]
 }
 prompts() {
     [[ $(<"$output") == *'API key: '*'Client ID: '*'Client secret (hidden while you type): '* ]]
@@ -157,7 +157,7 @@ ask $'n\n'
 sed '/PPID/s|/proc/|/missing-proc/|' "$script" > "$TEST_ROOT/restricted.sh"
 printf 'n\n' > "$tty"
 bash "$TEST_ROOT/restricted.sh" </dev/null > "$output"
-[[ $(<"$keys") == "$saved" && $(<"$output") == *'Keep going with chromium?'* ]]
+[[ $(<"$keys") == "$saved" && $(<"$output") == *'Keep going with Chromium?'* ]]
 ask $'y\nnew-key\n\nnew-secret\n'
 prompts
 [[ $(<"$output") != *'Removed the old file.'* ]]
@@ -258,25 +258,25 @@ check_fails() {
     reject bash "$script" check
     [[ $(<"$root/output") == "$1" ]]
 }
-check_fails 'Open chromium first, then run this again.'
+check_fails 'Open Chromium first, then run this again.'
 start_browser "$root/bin/chromium" --wait
-check_fails 'chromium is running without any keys. Close every window and open it again.'
+check_fails 'Chromium is running without any keys. Close every window and open it again.'
 stop_browser
 GOOGLE_API_KEY=wrong start_browser "$root/bin/chromium" --wait
-check_fails "chromium is running, but with somebody else's keys."
+check_fails "Chromium is running, but with somebody else's keys."
 stop_browser
 start_browser "$wrapper" --wait
-[[ $(bash "$script" check) == 'chromium 162.0.8247.0 is running with your keys.' ]]
+[[ $(bash "$script" check) == 'Chromium 162.0.8247.0 is running with your keys.' ]]
 secret=rotated inline > "$root/output"
-check_fails "chromium is running, but with somebody else's keys."
+check_fails "Chromium is running, but with somebody else's keys."
 stop_browser
 mkdir "$root/proc/9999"
 printf 'chromium\0--type=renderer\0' > "$root/proc/9999/cmdline"
 cp /dev/null "$root/proc/9999/environ"
-check_fails 'Open chromium first, then run this again.'
+check_fails 'Open Chromium first, then run this again.'
 pass 'Real process environments: absent, empty, mismatched, matching, rotated and renderer excluded'
 
-# chromium rewrites its NUL-delimited argv as one title and clears environ.
+# Chromium rewrites its NUL-delimited argv as one title and clears environ.
 proc=$root/proc
 mkdir -p "$proc"/{10,11,12,13}
 ln -s "$root/bin/chromium" "$proc/10/exe"
@@ -294,22 +294,22 @@ cp "$proc/12/cmdline" "$proc/13/cmdline"
 ) > "$proc/13/environ"
 cp "$proc/13/environ" "$proc/11/environ"
 printf 'HOME=/tmp\0' > "$proc/12/environ"
-check_fails 'chromium is running without any keys. Close every window and open it again.'
+check_fails 'Chromium is running without any keys. Close every window and open it again.'
 printf 'GOOGLE_API_KEY=other\0' > "$proc/12/environ"
-check_fails "chromium is running, but with somebody else's keys."
+check_fails "Chromium is running, but with somebody else's keys."
 cp "$proc/13/environ" "$proc/12/environ"
-[[ $(bash "$script" check) == 'chromium 161.0.1.0 is running with your keys.' ]]
+[[ $(bash "$script" check) == 'Chromium 161.0.1.0 is running with your keys.' ]]
 printf '/usr/lib/chromium/chromium --some-option\0' > "$proc/10/cmdline"
 printf 'PATH=/bin\0' > "$proc/10/environ"
-check_fails 'chromium is running without any keys. Close every window and open it again.'
+check_fails 'Chromium is running without any keys. Close every window and open it again.'
 printf '\0\0' > "$proc/10/environ"
 printf 'PPid:\t14\n' > "$proc/11/status"
-hidden="chromium is running, but it won't show me its keys. If you can see Sign in to Chromium in Settings, it has them."
+hidden="Chromium is running, but it won't show me its keys. If you can see Sign in to Chromium in Settings, it has them."
 check_fails "$hidden"
 rm "$proc/10/environ"
 check_fails "$hidden"
 rm -r "$proc"/{10,11,12,13}
-pass 'Cleared browser environment uses only the linked crashpad handler, with its running version'
+pass 'Cleared browser environment uses only the linked Crashpad handler, with its running version'
 
 printf 'y\n\n   "demo key"  \ninvalid\n%s\nfake secret\n' "$client" > "$root/tty"
 bash "$script" </dev/null > "$root/output" 2>&1
@@ -365,7 +365,7 @@ inline > "$root/output"
 [[ $(<"$apps/chromium_chromium.desktop") == *"env BAMF_DESKTOP_FILE_HINT="*"\"$wrapper\" %U" ]]
 "$wrapper" "two words" '%U'
 bash "$script" remove > "$root/output"
-pass 'snap absolute command and desktop environment prefix'
+pass 'Snap absolute command and desktop environment prefix'
 
 printf '#!/bin/sh\nexec "%s" "$@"\n' "$root/snap/bin/chromium" > "$root/bin/chromium-browser"
 chmod +x "$root/bin/chromium-browser"
@@ -402,7 +402,7 @@ reject inline
 rm "$dropin"
 touch "$root/deny"
 reject inline
-grep -Fxq "Without that file debian's chromium keeps using its own keys, so nothing was saved." "$root/output"
+grep -Fxq "Without that file Debian's Chromium keeps using its own keys, so nothing was saved." "$root/output"
 [[ $(<"$root/output") != *'Saved.'* ]]
 [[ -e $old && ! -e $keys && ! -e $dropin ]]
 rm "$root/deny"
@@ -426,7 +426,7 @@ reject bash "$script" remove
 rm "$root/deny"
 bash "$script" remove > "$root/output"
 grep -Fxq "$remove_reason" "$root/output"
-[[ $(<"$root/output") != *"debian's chromium overwrites"* ]]
+[[ $(<"$root/output") != *"Debian's Chromium overwrites"* ]]
 [[ -e $dropin && ! -e $keys ]]
 chromium debian debian
 bash "$script" remove > "$root/output"
@@ -436,13 +436,13 @@ rm "$root/config2/chromium-google-sync/keys"
 XDG_CONFIG_HOME=$root/config2 bash "$other" remove > "$root/output"
 grep -Fxq "$remove_reason" "$root/output"
 [[ ! -e $dropin ]]
-pass 'Removing one debian account leaves the hook installed for the other'
+pass 'Removing one Debian account leaves the hook installed for the other'
 
 cp "$root/old" "$old"
 bash "$script" remove > "$root/output"
 grep -Fxq "Removed the old file. Every program you opened could read your secret there. Log out once and it's gone from the ones still running." "$root/output"
 [[ ! -e $old && ! -e $dropin && $(<"$root/sudo.log") == $'install\ninstall\ninstall\nrm' ]]
-pass 'debian sourcing order, other users, failed sudo, legacy cleanup and drop-in removal'
+pass 'Debian sourcing order, other users, failed sudo, legacy cleanup and drop-in removal'
 
 # Older hooks carry the marker but no account list.
 secret=demo inline > "$root/output"
@@ -451,6 +451,6 @@ sed -i '/^# UID /d' "$dropin"
 bash "$script" remove > "$root/output"
 grep -Fxq "$remove_reason" "$root/output"
 [[ ! -e $dropin && $(<"$root/output") != *'Removed the old file.'* ]]
-pass 'An older marked debian hook with no UID list is removed even without keys'
+pass 'An older marked Debian hook with no UID list is removed even without keys'
 
 printf '%d tests passed\n' "$count"
